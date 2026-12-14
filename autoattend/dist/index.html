@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111f">
+  <meta name="description" content="AutoAttend intelligent attendance workflow demo">
+  <title>AutoAttend | Intelligent Attendance Console</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><span></span><span></span><span></span></div>
+        <div><strong>AutoAttend</strong><small>Intelligent attendance</small></div>
+      </div>
+
+      <nav aria-label="Main navigation">
+        <button class="nav-item active" data-view="overview"><span class="icon">⌂</span>Overview</button>
+        <button class="nav-item" data-view="live"><span class="icon">◉</span>Live session <span class="live-dot hidden" id="navLiveDot"></span></button>
+        <button class="nav-item" data-view="people"><span class="icon">♙</span>People <span class="nav-count" id="peopleCount">0</span></button>
+        <button class="nav-item" data-view="review"><span class="icon">◇</span>Review queue <span class="nav-count warning" id="reviewCount">0</span></button>
+        <button class="nav-item" data-view="reports"><span class="icon">▥</span>Reports</button>
+        <button class="nav-item" data-view="audit"><span class="icon">≡</span>Audit log</button>
+      </nav>
+
+      <div class="sidebar-bottom">
+        <button class="nav-item" data-view="privacy"><span class="icon">♢</span>Privacy & security</button>
+        <div class="operator-card">
+          <div class="avatar">AK</div>
+          <div><strong>Dr. Ananya Kapoor</strong><small>Administrator</small></div>
+          <span class="verified" title="Authenticated">✓</span>
+        </div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <button class="menu-button" id="menuButton" aria-label="Open navigation">☰</button>
+        <div class="breadcrumbs"><span>CSIT Department</span><b>/</b><span id="breadcrumb">Overview</span></div>
+        <div class="top-actions">
+          <span class="system-pill"><i></i>System operational</span>
+          <button class="icon-button" id="resetDemo" title="Reset demo data" aria-label="Reset demo data">↻</button>
+          <button class="primary compact" data-go-live>Start attendance</button>
+        </div>
+      </header>
+
+      <div class="content">
+        <section class="view active" id="view-overview">
+          <div class="page-heading split">
+            <div><p class="eyebrow">THURSDAY, 26 NOVEMBER 2026</p><h1>Good evening, Dr. Kapoor.</h1><p>Here is today’s attendance command centre.</p></div>
+            <button class="primary" data-go-live><span>◉</span> Start attendance session</button>
+          </div>
+
+          <div class="metric-grid">
+            <article class="metric-card accent"><div class="metric-icon">◉</div><div><p>Attendance today</p><strong id="metricAttendance">87%</strong><small id="metricAttendanceSub">26 of 30 enrolled</small></div><span class="trend up">+4.2%</span></article>
+            <article class="metric-card"><div class="metric-icon blue">♙</div><div><p>Active students</p><strong id="metricStudents">30</strong><small>CSIT · Section A</small></div><span class="trend">100%</span></article>
+            <article class="metric-card"><div class="metric-icon amber">◇</div><div><p>Needs review</p><strong id="metricReview">2</strong><small>Low-confidence matches</small></div><button class="text-link" data-view-link="review">Review</button></article>
+            <article class="metric-card"><div class="metric-icon green">✓</div><div><p>Recognition health</p><strong>98.4%</strong><small>Median confidence · 94%</small></div><span class="trend up">Stable</span></article>
+          </div>
+
+          <div class="dashboard-grid">
+            <article class="panel span-2">
+              <div class="panel-head"><div><p class="eyebrow">7-DAY ATTENDANCE</p><h2>Class engagement</h2></div><div class="legend"><i></i>Attendance <span>Target 85%</span></div></div>
+              <div class="chart-wrap">
+                <div class="y-axis"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0</span></div>
+                <div class="bar-chart" id="attendanceChart"></div>
+              </div>
+            </article>
+
+            <article class="panel session-card">
+              <div class="panel-head"><div><p class="eyebrow">NEXT CLASS</p><h2>Computer Networks</h2></div><span class="time-chip">10:00 AM</span></div>
+              <div class="class-room"><div class="room-visual"><span>CN</span></div><div><strong>CSIT-301</strong><p>Section A · Semester 5</p><small>30 enrolled students</small></div></div>
+              <div class="session-meta"><span><b>45 min</b> duration</span><span><b>Camera 01</b> ready</span></div>
+              <button class="primary full" data-go-live>Open session workspace</button>
+            </article>
+
+            <article class="panel span-2">
+              <div class="panel-head"><div><p class="eyebrow">RECENT ACTIVITY</p><h2>Attendance events</h2></div><button class="text-link" data-view-link="audit">View audit log</button></div>
+              <div class="activity-list" id="recentActivity"></div>
+            </article>
+
+            <article class="panel">
+              <div class="panel-head"><div><p class="eyebrow">SYSTEM STATUS</p><h2>Recognition pipeline</h2></div><span class="status-badge success">Healthy</span></div>
+              <div class="pipeline">
+                <div><i class="success"></i><span>Camera input<small>Camera 01 · 1080p</small></span><b>Ready</b></div>
+                <div><i class="success"></i><span>Face detection<small>Detector v2.4</small></span><b>24 ms</b></div>
+                <div><i class="success"></i><span>Identity matching<small>Model FRAS-1.8</small></span><b>61 ms</b></div>
+                <div><i class="success"></i><span>Record service<small>Browser-local demo</small></span><b>Ready</b></div>
+              </div>
+            </article>
+          </div>
+        </section>
+
+        <section class="view" id="view-live">
+          <div class="page-heading split"><div><p class="eyebrow">SUPERVISED CAPTURE</p><h1>Live attendance session</h1><p>Confirm identities, handle uncertainty, and prevent duplicate entries.</p></div><div class="heading-actions"><span class="demo-label">SIMULATION MODE</span><button class="danger-outline hidden" id="closeSession">Close session</button></div></div>
+          <div class="live-layout">
+            <article class="camera-panel">
+              <div class="camera-top"><div><span class="camera-indicator"></span><b>Camera 01</b><small id="cameraState">Preview not started</small></div><div class="face-status muted" id="faceStatus" role="status" aria-live="polite"><i></i><span><b>Camera off</b><small>Simulation mode · no face check</small></span></div><div><button class="secondary" id="toggleCamera">Enable camera</button><button class="icon-button" id="flipCamera" title="Switch camera">↺</button></div></div>
+              <div class="camera-stage" id="cameraStage">
+                <video id="cameraVideo" autoplay muted playsinline></video>
+                <div class="camera-placeholder" id="cameraPlaceholder"><div class="face-outline"><span></span></div><h3>Camera preview is optional</h3><p>The demo uses safe, simulated recognition outcomes.</p></div>
+                <div class="scan-line hidden" id="scanLine"></div>
+                <div class="recognition-overlay hidden" id="recognitionOverlay"><div class="face-box"><span></span><span></span><span></span><span></span></div><div class="match-chip" id="matchChip">Processing…</div></div>
+              </div>
+              <div class="camera-controls">
+                <div class="session-select"><label>Active session</label><select id="sessionSelect"><option value="Computer Networks">Computer Networks · CSIT-301</option><option value="Database Management">Database Management · CSIT-305</option></select></div>
+                <button class="primary large" id="sessionAction">Start session</button>
+                <button class="secondary large" id="recognizeButton" disabled>Recognize next</button>
+              </div>
+              <p class="simulation-note"><b>Demo safeguard:</b> face presence uses the browser’s built-in detector where supported; identity outcomes are simulated. No facial image or biometric template is stored.</p>
+            </article>
+
+            <aside class="session-rail">
+              <article class="panel session-summary">
+                <div class="panel-head"><div><p class="eyebrow">SESSION STATUS</p><h2 id="sessionStatusTitle">Not started</h2></div><span class="status-badge" id="sessionStatusBadge">Idle</span></div>
+                <div class="session-timer" id="sessionTimer">00:00</div>
+                <div class="summary-row"><span>Present</span><strong id="sessionPresent">0</strong></div><div class="summary-row"><span>Absent</span><strong id="sessionAbsent">—</strong></div>
+                <div class="summary-row"><span>Pending review</span><strong id="sessionPending">0</strong></div>
+                <div class="summary-row"><span>Enrolled</span><strong id="sessionEnrolled">30</strong></div>
+                <div class="progress"><span id="sessionProgress"></span></div>
+              </article>
+              <article class="panel latest-result">
+                <div class="panel-head"><div><p class="eyebrow">LATEST RESULT</p><h2>Recognition decision</h2></div></div>
+                <div id="latestResult" class="empty-state compact"><div>◉</div><p>No observation yet</p><small>Start the session, then recognize a participant.</small></div>
+              </article>
+              <article class="panel">
+                <div class="panel-head"><div><p class="eyebrow">SESSION ROSTER</p><h2>Live roster</h2></div></div>
+                <div class="mini-roster" id="miniRoster"><p class="muted">Start a session to mark each student present, pending or absent.</p></div>
+              </article>
+            </aside>
+          </div>
+        </section>
+
+        <section class="view" id="view-people">
+          <div class="page-heading split"><div><p class="eyebrow">IDENTITY DIRECTORY</p><h1>People & enrolment</h1><p>Manage unique identifiers, enrolment status, and consent records.</p></div><button class="primary" id="openEnroll">+ Enrol student</button></div>
+          <article class="panel table-panel">
+            <div class="table-toolbar"><div class="search"><span>⌕</span><input id="peopleSearch" type="search" placeholder="Search by name or roll number"></div><select id="peopleStatus"><option value="all">All statuses</option><option value="active">Active</option><option value="inactive">Inactive</option></select><button class="secondary" id="exportPeople">Export directory</button></div>
+            <div class="table-scroll"><table><thead><tr><th>Student</th><th>Roll number</th><th>Course</th><th>Enrolment quality</th><th>Consent</th><th>Status</th><th></th></tr></thead><tbody id="peopleTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view" id="view-review">
+          <div class="page-heading split"><div><p class="eyebrow">HUMAN-IN-THE-LOOP</p><h1>Review queue</h1><p>Resolve uncertain observations before they become attendance records.</p></div><span class="policy-note">Decision threshold · 82%</span></div>
+          <div class="review-grid" id="reviewGrid"></div>
+          <article class="panel explainer"><div class="explainer-icon">◇</div><div><h3>Why human review matters</h3><p>Ambiguous results are never silently confirmed. An authorized operator must compare the candidate details, record a decision, and leave an auditable reason.</p></div></article>
+        </section>
+
+        <section class="view" id="view-reports">
+          <div class="page-heading split"><div><p class="eyebrow">RECORDS & INSIGHTS</p><h1>Attendance reports</h1><p>Filter approved records and export an organization-ready report.</p></div><div class="heading-actions"><button class="secondary" id="printReport">Print</button><button class="primary" id="exportAttendance">Export CSV</button></div></div>
+          <div class="report-summary">
+            <article><span>Average attendance</span><strong id="reportAverage">88.6%</strong><small id="reportAverageSub">Across sessions</small></article>
+            <article><span>Present records</span><strong id="reportPresent">26</strong><small>Selected session</small></article>
+            <article><span>Absent</span><strong id="reportAbsent">—</strong><small>Selected session</small></article>
+            <article><span>Corrected records</span><strong id="reportCorrections">1</strong><small>Audit reasons attached</small></article>
+          </div>
+          <article class="panel table-panel">
+            <div class="table-toolbar report-toolbar"><div class="search"><span>⌕</span><input id="reportSearch" type="search" placeholder="Search records"></div><select id="reportSession" aria-label="Session"><option value="all">All sessions</option></select><select id="reportStatus" aria-label="Status"><option value="all">All statuses</option><option value="present">Present</option><option value="absent">Absent</option><option value="pending">Pending review</option></select></div>
+            <div class="table-scroll"><table><thead><tr><th>Student</th><th>Roll number</th><th>Session</th><th>Captured at</th><th>Confidence</th><th>Status</th><th></th></tr></thead><tbody id="reportTable"></tbody></table></div>
+          </article>
+        </section>
+
+        <section class="view" id="view-audit">
+          <div class="page-heading"><p class="eyebrow">ACCOUNTABILITY</p><h1>Audit log</h1><p>Time-ordered evidence of session, identity, decision, and export actions.</p></div>
+          <article class="panel audit-panel"><div class="audit-head"><span>Event</span><span>Actor</span><span>Time</span></div><div id="auditTimeline"></div></article>
+        </section>
+
+        <section class="view" id="view-privacy">
+          <div class="page-heading"><p class="eyebrow">TRUST CENTRE</p><h1>Privacy & security</h1><p>Transparent safeguards for a supervised biometric attendance workflow.</p></div>
+          <div class="privacy-grid">
+            <article class="panel security-score"><div class="score-ring"><span>94</span><small>/100</small></div><div><p class="eyebrow">READINESS SCORE</p><h2>Strong demo posture</h2><p>All browser demo controls are configured. Production deployment still requires institutional policy review and model validation.</p></div></article>
+            <article class="panel setting-card"><div class="setting-icon">♢</div><h3>Data minimization</h3><p>Attendance exports exclude biometric templates and raw images.</p><span class="status-badge success">Enabled</span></article>
+            <article class="panel setting-card"><div class="setting-icon">⌁</div><h3>Human oversight</h3><p>Low-confidence decisions are routed to authorized review.</p><span class="status-badge success">Required</span></article>
+            <article class="panel setting-card"><div class="setting-icon">≡</div><h3>Audit integrity</h3><p>Corrections require an actor, timestamp, and reason.</p><span class="status-badge success">Active</span></article>
+            <article class="panel setting-card"><div class="setting-icon">⌛</div><h3>Retention policy</h3><p>Demo data remains only in this browser until reset.</p><span class="status-badge">Local only</span></article>
+          </div>
+          <article class="panel compliance-panel"><div><p class="eyebrow">DEPLOYMENT CHECKLIST</p><h2>Before a real-world pilot</h2></div><div class="checklist"><label><input type="checkbox" checked disabled> Role-restricted operator workflow</label><label><input type="checkbox" checked disabled> Duplicate attendance prevention</label><label><input type="checkbox" checked disabled> Uncertainty and review states</label><label><input type="checkbox" disabled> Institutional consent approval</label><label><input type="checkbox" disabled> Validated biometric model and threshold</label><label><input type="checkbox" disabled> Tested liveness detection</label></div></article>
+        </section>
+      </div>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="enrollModal" role="dialog" aria-modal="true" aria-labelledby="enrollTitle">
+    <form class="modal" id="enrollForm"><div class="modal-head"><div><p class="eyebrow">NEW IDENTITY</p><h2 id="enrollTitle">Enrol a student</h2></div><button type="button" class="icon-button" data-close-modal>×</button></div>
+      <p class="form-intro">Create the directory record and capture consent metadata. This demo does not collect a face image.</p>
+      <div class="form-grid"><label>Full name<input name="name" required placeholder="e.g. Aisha Sharma"></label><label>Roll number<input name="roll" required placeholder="CSIT-2026-031"></label><label>Course<select name="course"><option>B.Tech CSIT</option><option>B.Tech CSE</option><option>B.Tech IT</option></select></label><label>Enrolment quality<select name="quality"><option value="96">Excellent · 96%</option><option value="88">Good · 88%</option><option value="78">Acceptable · 78%</option></select></label></div>
+      <label class="consent-check"><input type="checkbox" name="consent" required> I confirm that approved identity verification and consent/notice were completed.</label>
+      <div class="modal-actions"><button type="button" class="secondary" data-close-modal>Cancel</button><button class="primary" type="submit">Create enrolment</button></div>
+    </form>
+  </div>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite"></div>
+  <script src="app.js"></script>
+</body>
+</html>
